@@ -1,0 +1,13 @@
+Architectures: amd64
+Codename: trixie
+Components: main
+Date: Sun, 13 Dec 2026 20:12:43 +0000
+Acquire-By-Hash: yes
+Description: Flint's own packages (flint-*)
+Label: Flint
+Origin: Flint
+Suite: trixie
+SHA256:
+ 260b9c911478e00e3c81301cea9baece4893d5ef6949b7c753b1eac446ea485d            25384 main/binary-amd64/Packages
+ 311b6f13d013e66fa9ff49fcebdd31235f7226e549ad5ab364a6664cb9a978b8            10394 main/binary-amd64/Packages.gz
+ 26a8d021b976bef99db0f7ceab53bc2bfaf840228650c83519c96d56117d6232             9752 main/binary-amd64/Packages.xz
