@@ -1,17 +1,17 @@
 Package: flint-apps
 Architecture: all
-Version: 1.0+20261214.182703.gf6dac5e
+Version: 1.0+20261217.045544.g6b905c5
 Priority: optional
 Section: misc
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 265
+Installed-Size: 282
 Depends: python3, python3-dbus, gnupg, flatpak, packagekit-tools, network-manager, init-system-helpers, python3-gi, gir1.2-glib-2.0, python3-pyside6.qtwidgets, python3-pyside6.qtwebenginewidgets, python3-pyside6.qtwebenginecore, btrfs-progs
-Filename: pool/main/f/flint-apps/flint-apps_1.0+20261214.182703.gf6dac5e_all.deb
-Size: 63428
-MD5sum: 7211fa18bd6d59b9ec128669fba169ca
-SHA1: fb69b722c9c20d7a52a3d483dd6d9ad8b4ec05b4
-SHA256: 62fa162d0318096ecf6d88a42180d310c65665cef780eb12a14e3fdb7bce103b
-SHA512: 019d94fcec86c81accb4415553c033d64d44467609f8e061a1eee0797cc10dedd58fb5a98c82664367708c4894a657953bd97beda935428dad68d14e02239f5d
+Filename: pool/main/f/flint-apps/flint-apps_1.0+20261217.045544.g6b905c5_all.deb
+Size: 67264
+MD5sum: 54385d768129499d0e87e2423428d9a6
+SHA1: 13474ae5bfeaa33327d0db2a9428e2970fa70fae
+SHA256: b2dd241f966d81351c4def76322a4a8bb0c1ca43925d6a6f9af94d676a1a8547
+SHA512: c891e9994189cca65d940689bdeb004b1399a383588084104766a846f631c4182368a9fcdd93e10e7b1082535609445ca13981735857a91d2add00404b88f3c9
 Description: Flint's app setup: defaults, first-start answers, app updates
  How Flint's apps are set up, so they open the right files and start
  without questions:
@@ -69,18 +69,18 @@ Description: Flint's own update source: its address, signing key and limits
 
 Package: flint-backup
 Architecture: all
-Version: 1.0+20261214.182703.gf6dac5e
+Version: 1.0+20261217.045544.g6b905c5
 Priority: optional
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 357
+Installed-Size: 413
 Depends: flint-boot, flint-unlock, flint-hostguard, flint-system, btrfs-progs, dracut, util-linux-extra, cryptsetup, gdisk, dosfstools, e2fsprogs, rsync, grub2-common, util-linux, coreutils, dpkg, procps, udev, systemd, udisks2, python3, python3-dbus, python3-gi, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets, polkitd, dbus, libnotify-bin, xdg-utils, init-system-helpers
-Filename: pool/main/f/flint-backup/flint-backup_1.0+20261214.182703.gf6dac5e_all.deb
-Size: 82056
-MD5sum: 134300e967065a72d4adeac8824f7e59
-SHA1: 448da6c4c5f7039f52247c70d529567d6558257a
-SHA256: b6e4a3d740c8ab223fef7d220111f047f03b5f2b54294f0f9042805163c447fd
-SHA512: b27a662a62c115604bfeed7d637cb2ea834951cd9c3e31b9ac7ae92169dc35017566563a0a5241dbb6b32c02da07310267aa2062780438c4247aca97798ef798
+Filename: pool/main/f/flint-backup/flint-backup_1.0+20261217.045544.g6b905c5_all.deb
+Size: 94884
+MD5sum: e270cc5d0fc57096e6bc8737766f236f
+SHA1: dcc1bd9489a9eb85d76a3939a87bff8a0ebb5c29
+SHA256: 8bfe3534b1c02a4978b9975e61d7691dda3126e0e31c9dac271645d92c50abdf
+SHA512: d0161420d0861d946ea4bc749503463d6177bd639d0efbdbcbef8cb3331cbbe65dc78191b3c28ac53e6eef4100f6746904e19e989710efc49854fe8cdb0c8e80
 Description: Back up Flint to a spare stick, and repair a stick from its spare
  Plug in a second USB stick and choose Back up. The result is a spare that
  starts on its own on any PC, with everything on it and the same password.
@@ -96,19 +96,19 @@ Description: Back up Flint to a spare stick, and repair a stick from its spare
 
 Package: flint-boot
 Architecture: all
-Version: 1.0+20261214.182703.gf6dac5e
+Version: 1.0+20261218.051355.gba26751
 Priority: important
 Protected: yes
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 162
+Installed-Size: 163
 Depends: bash, systemd, udev, util-linux, mount, coreutils, dpkg, debconf, dracut, grub-common, grub2-common, grub-efi-amd64-bin, grub-efi-amd64-signed, grub-pc-bin, shim-signed, shim-helpers-amd64-signed, sbsigntool, dosfstools, kwin-x11, xserver-xorg, kbd, procps, pciutils, libnotify-bin, dbus-bin, python3, polkitd | policykit-1, init-system-helpers
-Filename: pool/main/f/flint-boot/flint-boot_1.0+20261214.182703.gf6dac5e_all.deb
-Size: 39872
-MD5sum: 53d7a07bb5db5c91398d6aca28d46c46
-SHA1: 7b7720b00d49ef6a53bf06596983cb251fe34e18
-SHA256: 52989b3f44f6fb09fe1a81d2d955afaf6bb5020fa1bdb5296e604e304ca88997
-SHA512: 138643e43e9f2ac4d63e4717b56654952b2f270506ad794f1dcf1c8d218c9ae4108ac0535126241c456941b990d631223fd139e7e08c99377af285c178fb821f
+Filename: pool/main/f/flint-boot/flint-boot_1.0+20261218.051355.gba26751_all.deb
+Size: 39976
+MD5sum: 74e7632d4bef07b6f021af3be82fcb55
+SHA1: f6b8b791e5f6d3e53ad76d652aad328cf6335de7
+SHA256: 8d175614031f83712b9031ea8abce891f0f528e1bdb657912357d71a974d827d
+SHA512: 4e8fd0de27562696b1afe1cf8d83a3a5e3d29a354462f1c2afa73acbd8eb2edd5bc5203a3fdad050f633ad5bc25c3a36944c039e598918cc944aebbb6b717a4b
 Description: Flint's start-up files, updated so that the stick always starts
  Debian's own tools overwrite the start-up files in place. On a USB stick that
  can be pulled out at any moment, that can leave a half-written file and a
@@ -134,19 +134,19 @@ Description: Flint's start-up files, updated so that the stick always starts
 
 Package: flint-desktop
 Architecture: all
-Version: 1.0+20261214.182703.gf6dac5e
+Version: 1.0+20261218.050906.gac7cd26
 Priority: optional
 Section: x11
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 290
-Depends: flint-theme, plasma-desktop, plasma-workspace, kwin-wayland, plasma-nm, plasma-pa, powerdevil, libkf6config-bin, xdg-user-dirs, python3, python3-dbus, kdialog, udisks2, exfatprogs, dosfstools, util-linux, kde-cli-tools, procps, network-manager, libglib2.0-bin, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets, flatpak, init-system-helpers, systemd, apt, dpkg, polkitd, pkexec, fuse3, libfuse2t64
-Recommends: fcitx5, orca, dolphin, plasma-discover, systemsettings, plasma-systemmonitor
-Filename: pool/main/f/flint-desktop/flint-desktop_1.0+20261214.182703.gf6dac5e_all.deb
-Size: 71248
-MD5sum: b9343ccd753e14e036b539ebb7ef6b48
-SHA1: 5bcda85bed3cc0fe1a8cb10cfc48fcbe09f09517
-SHA256: db1a0e330f5c6190c0dcf8fbfcbbe79575978753bc07a2f3649858c64ed935dc
-SHA512: 88ec4481c56da843ac4aeee9c00e886feeddb100f0943a1f35ae72fbf292df0e2ee4d1d26f3db6a05f22821eaf351452526b4b161feff6460c28369433581b9a
+Installed-Size: 380
+Depends: flint-theme (>= 1.1), flint-unlock, plasma-desktop, plasma-workspace, kwin-wayland, plasma-nm, plasma-pa, powerdevil, libkf6config-bin, xdg-user-dirs, python3, python3-dbus, kdialog, udisks2, exfatprogs, dosfstools, util-linux, kde-cli-tools, procps, network-manager, libglib2.0-bin, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets, flatpak, init-system-helpers, systemd, apt, dpkg, polkitd, pkexec, fuse3, libfuse2t64, pulseaudio-utils, python3-gi, gir1.2-glib-2.0, systemsettings
+Recommends: fcitx5, orca, dolphin, plasma-discover, kamoso, plasma-systemmonitor
+Filename: pool/main/f/flint-desktop/flint-desktop_1.0+20261218.050906.gac7cd26_all.deb
+Size: 91788
+MD5sum: 81bf541284cac4e5d12784d57528ac06
+SHA1: fc42d39ff77bb36d70e0e472da592aec06eacc8a
+SHA256: 3a89fc7a45bfe8a42461a1fee522848e45f3b633b8b127e81989706b1e2a746e
+SHA512: 29aa678577fee3053a3d6a22529091eaca38cbc565f1cf27eb150a3a6f563b103dd655fcd7569f32368000b344e6e56650e16ae8cdef11c6fe987333f489157f
 Description: Flint's desktop layout and behaviour, easy for Windows users
  Sets up Plasma so it feels familiar to Windows 11 users, for every new user:
  .
@@ -169,22 +169,24 @@ Description: Flint's desktop layout and behaviour, easy for Windows users
   * apps downloaded from websites (.deb, AppImage) install with one question;
     a source such an installer adds may only update its own app
   * a plain explanation when a Windows program (.exe, .msi) is opened
+  * Check this PC, Make room and a guide to bringing files from Windows
+  * Startup screen changes the look of the password prompt at startup
 
 Package: flint-firstboot
 Architecture: all
-Version: 1.0+20261213.081029.g71b232f
+Version: 1.0+20261218.050906.gac7cd26
 Priority: important
 Protected: yes
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 315
-Depends: flint-boot, flint-unlock, flint-system, flint-desktop, flint-theme, flint-unplugd, cryptsetup, btrfs-progs, gdisk, util-linux, mount, e2fsprogs, dosfstools, grub2-common, dracut, systemd, udev, dbus, passwd, perl-base, locales, tzdata, libnotify-bin, python3, python3-gi, gir1.2-glib-2.0, kwin-wayland, kbd, procps, libpam-systemd, dbus-user-session, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtqml, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qt6-wayland, qt6-virtualkeyboard-plugin, fonts-noto-core, orca, speech-dispatcher, xauth, x11-xkb-utils
-Filename: pool/main/f/flint-firstboot/flint-firstboot_1.0+20261213.081029.g71b232f_all.deb
-Size: 70928
-MD5sum: 18d7d5f2e8c383f3e957acf09a3ac20c
-SHA1: 64a5f5ed3f0f885307f37192bf60763e67806d79
-SHA256: fa2b4fedfc603d93a7e2550ac25467e6e2c677026b7e555bf5333d32144442ec
-SHA512: bd68d3ec0583c824a4acba96e93f1926983be46813569ace61f043f39f43a9776864e832d14b379024c8a94da9fd8d970e28ca44148c047133c370fb0feeac25
+Installed-Size: 331
+Depends: flint-boot, flint-unlock, flint-system, flint-desktop, flint-theme (>= 1.1), flint-unplugd, cryptsetup, btrfs-progs, gdisk, util-linux, mount, e2fsprogs, dosfstools, grub2-common, dracut, systemd, udev, dbus, passwd, perl-base, locales, tzdata, libnotify-bin, python3, python3-gi, gir1.2-glib-2.0, kwin-wayland, kbd, procps, libpam-systemd, dbus-user-session, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtqml, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qt6-wayland, qt6-virtualkeyboard-plugin, fonts-noto-core, orca, speech-dispatcher, xauth, x11-xkb-utils
+Filename: pool/main/f/flint-firstboot/flint-firstboot_1.0+20261218.050906.gac7cd26_all.deb
+Size: 74212
+MD5sum: ba2c00c2a9ae3683431647f85e24dbc0
+SHA1: 2c19549e2ab6e937c80b6ff696a37698bdfeb0c9
+SHA256: 232753aec7a5fc3a153459730c3fe052aa3b2e70c08d52eca2fdcf38c40d2a05
+SHA512: 5019ce5db1635d9433afb8f7c6bd12a7c4b4a8a5b3ae9333b90c7db322bc7626e1fc148ae341ad2c80743251ebf468f306e70a37cfc16db7287678d263c420ff
 Description: first setup of a Flint stick
  A fresh stick is locked with a public key that everyone has. Before anything
  personal is written to it, first setup replaces that key:
@@ -294,19 +296,19 @@ Description: Flint's invisible network and privacy defaults
 
 Package: flint-system
 Architecture: all
-Version: 1.0+20261214.182703.gf6dac5e
+Version: 1.0+20261217.045544.g6b905c5
 Priority: optional
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 153
+Installed-Size: 163
 Depends: systemd, systemd-timesyncd, systemd-zram-generator, systemd-oomd, btrfs-progs, util-linux, python3, libnotify-bin, polkitd, pkexec, xdg-user-dirs
 Recommends: kde-cli-tools, systemsettings, pciutils, usbutils
-Filename: pool/main/f/flint-system/flint-system_1.0+20261214.182703.gf6dac5e_all.deb
-Size: 37768
-MD5sum: 983c5a118f15dc0a56925b81fccda971
-SHA1: 7edb05aab34bf75f5a7b3818b9bbb83fb901b52f
-SHA256: e71c8be900cb4cad12177406a9e11d67023cbb96c6150860507fda1822c707d2
-SHA512: 9ad08543486181fad335ec8664462deb8dab7151bfdc6e0c62f1f47491eee9d09cf7553a8b3a44f2516e039ac99a378e36785fbd793ee031789a019a927f14bf
+Filename: pool/main/f/flint-system/flint-system_1.0+20261217.045544.g6b905c5_all.deb
+Size: 40388
+MD5sum: 95f1d8359ff951aad3bc97d2dfd766f6
+SHA1: 0487c63dfdb4561836c4dbff46034e71253d16ec
+SHA256: 20a13ee8c314dde3c0b42db1d5e6dc5c9e9e53e54da455ce26dcb9dc2cb8e948
+SHA512: 0c1f090f37357808e7b64fe5279981c8b3701c0371ba1b4e31da579d119878dbab64abacb6c611fe2db659b8fd9eba988aa10d75ff554f867eedd4b9497596f8
 Description: Flint's clock, sleep, memory and stick-health settings
  Keeps the host PC's hardware clock untouched (read as local time, as
  Windows does, never written), turns hibernation off, sizes compressed
@@ -318,18 +320,18 @@ Description: Flint's clock, sleep, memory and stick-health settings
 
 Package: flint-theme
 Architecture: all
-Version: 1.0+20261213.080602.g2e09669
+Version: 1.1+20261218.050906.gac7cd26
 Priority: optional
 Section: x11
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 2193
-Depends: plymouth, plymouth-themes, sddm, qml6-module-qtquick, plasma-workspace, libkf6config-bin, breeze, breeze-icon-theme, fonts-noto-core, fontconfig
-Filename: pool/main/f/flint-theme/flint-theme_1.0+20261213.080602.g2e09669_all.deb
-Size: 1899072
-MD5sum: f498582b13cb02d3c4d6cd6103cebf49
-SHA1: f5bc8270e0069590ef78063e72b31bd21b76ea84
-SHA256: 5f2c0e455f29637a86f4bf5656e97a541c495acfb93cb867079e060bf2f2f704
-SHA512: 31c66affcc4a27e05d68a4e94e5aca30725dbbc35d8fe7043bda9a59bdaba6507745ceb64d6630d9f27c19dc98f7856a5ddcf8c00f5c19fd23636bb5a7b4b516
+Installed-Size: 6131
+Depends: plymouth, plymouth-themes (>= 24.004.60-5+0flint2), dracut, sddm, qml6-module-qtquick, plasma-workspace, libkf6config-bin, breeze, breeze-icon-theme, fonts-noto-core, fonts-noto-mono, fontconfig
+Filename: pool/main/f/flint-theme/flint-theme_1.1+20261218.050906.gac7cd26_all.deb
+Size: 5422676
+MD5sum: 1a49308c8d25e3cf6c0c3863ea576be2
+SHA1: 19c764841e1e78d087667cc4d4d7ff8e4c9b5c25
+SHA256: 2729b01a0124cbe346492033976c4de46b11c9d6fcd14d9b3e2a49c09aaa603b
+SHA512: d23059d74c3d12850c560dea47c7b7616a55ace25ef03817862fb1a791a06f1449ba1bd2f5456dc1510cf13872b1da2d861efdafe43441caa5ddaf49159f33e4
 Description: Flint's look: colours, wallpapers, boot splash and sign-in screen
  Flint's visual identity: warm charcoal neutrals with an ember accent.
  .
@@ -344,19 +346,19 @@ Description: Flint's look: colours, wallpapers, boot splash and sign-in screen
 
 Package: flint-unlock
 Architecture: all
-Version: 1.0+20261213.093609.ge40d6ed
+Version: 1.0+20261217.045544.g6b905c5
 Priority: important
 Protected: yes
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 242
+Installed-Size: 245
 Depends: flint-boot, cryptsetup, dracut, plymouth, kbd, console-setup, systemd, util-linux, util-linux-extra, keyutils, passwd, libcrypt1, python3, python3-dbus, python3-gi, python3-xkbcommon, xkb-data, python3-python-zxcvbn-rs-py, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets, python3-pyside6.qtprintsupport, polkitd, dbus, libnotify-bin, init-system-helpers
-Filename: pool/main/f/flint-unlock/flint-unlock_1.0+20261213.093609.ge40d6ed_all.deb
-Size: 61008
-MD5sum: 3a2f4b47252a9d72c1ae89d045858c70
-SHA1: 6fd52e1f899bb03280385c54c0e9495dda0bf827
-SHA256: 8d056c818d3383e0297f36e9726c133a4c6e81b4e7024a0dc2016213131e756d
-SHA512: 5f9b1114253912f966a1a91e2ecbfd606f47d12cef342f55df1f9f4245798378e3d63d85f316180fb700a886659312d44e6f91d51682e81a6de0d303c3f2dd13
+Filename: pool/main/f/flint-unlock/flint-unlock_1.0+20261217.045544.g6b905c5_all.deb
+Size: 61964
+MD5sum: a1bcf4a9c219374dc1420163d0dbb212
+SHA1: c432d81c17af2cc3569ba191fae5971ec16e48ab
+SHA256: 1073869a92e769918191695ab8403b78aeee29c005c44bff417b8156383246f4
+SHA512: ff33c5a25e6a185c6959ad77ae93b6932c1c95e6f8f7e83dc9700d8bbf91768a7a2a6941ec8dd41257492803c71cf656c095d4245ab49ef9e5092024d3263677
 Description: one password for Flint: start-up, lock screen and approvals
  The password typed at start-up unlocks the stick and is the same one
  everywhere else. This package keeps it that way:
@@ -402,18 +404,18 @@ Description: Clear memory and power the PC off when the Flint stick is pulled ou
 
 Package: flint-updates
 Architecture: all
-Version: 1.0+20261214.182703.gf6dac5e
+Version: 1.0+20261218.051355.gba26751
 Priority: optional
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 211
+Installed-Size: 217
 Depends: flint-boot, python3, packagekit, btrfs-progs, coreutils (>= 9.5), util-linux, util-linux-extra, mount, procps, dpkg, apt, systemd, plymouth, dracut, gpg, distro-info-data, network-manager, kdialog, polkitd | policykit-1, pkexec, init-system-helpers
-Filename: pool/main/f/flint-updates/flint-updates_1.0+20261214.182703.gf6dac5e_all.deb
-Size: 51616
-MD5sum: 3b6a80a04577f9554068b0b386c4feb3
-SHA1: 9b3f63e93847c0580e0e6695f4d9d88f1b6a4c17
-SHA256: 6d7c2afdb210b2173b99ed1c87c6989bd9fb58af90e68d3690b92328ecb9c139
-SHA512: 49e284114102593f5279c150deea367f1779223bb566aba2a656f39c9ce791d65be1a2359d75135859f2e27197f4b2a11db5adb226cb75e31cd4ee2eed5e22fc
+Filename: pool/main/f/flint-updates/flint-updates_1.0+20261218.051355.gba26751_all.deb
+Size: 53344
+MD5sum: 95e8efebedd548395cf6d79d15276f15
+SHA1: a1f5e100fb035e8c95773d12fdf84b773f4f8f89
+SHA256: 5edde8212d2ca3f5119d93b61640452dc4b87195918287b36568568451c733f9
+SHA512: 03cf1c989a0546911acd3e1e0ea358376e62bcf0b5c632f929b3dcf5940b1a218f06a42aab89a4298007b82a59a4fb52669ef676c2a8468c5a2ae2447c391aee
 Description: Flint's updates: installed at start-up, repaired, and undone
  Updates are installed while Flint starts, before any program is open.
  This package adds what a USB stick needs around that:
@@ -432,21 +434,269 @@ Description: Flint's updates: installed at start-up, repaired, and undone
 
 Package: flint-welcome
 Architecture: all
-Version: 1.0+20261213.024409.g3d7eae5
+Version: 1.0+20261217.045544.g6b905c5
 Priority: optional
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 26
+Installed-Size: 64
 Depends: flint-desktop, flint-unlock, python3, python3-gi, gir1.2-glib-2.0, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets
 Recommends: flint-backup
-Filename: pool/main/f/flint-welcome/flint-welcome_1.0+20261213.024409.g3d7eae5_all.deb
-Size: 6372
-MD5sum: 3e4e53d061e2450b7af1b08b27420c91
-SHA1: 4c258a92b5e757f518b075c96b751a38f8896e0a
-SHA256: 68562b95614527542c858ce4d0b6cb7c56ebec2491ac811363294851e96a5e55
-SHA512: 5b629480d2cfa7f212c79e6ad229b1d766710a8cf30761e0e0be915e902be1ef68d0c01d6cc68243542240a8813636eba5e72b67d9133cdcc0335d1a35774744
+Filename: pool/main/f/flint-welcome/flint-welcome_1.0+20261217.045544.g6b905c5_all.deb
+Size: 16728
+MD5sum: 68cf7c8267d1f3fe5eefde2726f89cf4
+SHA1: 672d3e748824d45b43ecbe35891b5daddd9b8c58
+SHA256: 06f3fd9e6e0f8da74cb92289a601b011dc6f570b7c1d99e8590b3ac47b6b47e0
+SHA512: 06ad22300dac65959940124e98ca589a4ebb0ca4dc81492d22840691afec59c3062c1e55553ce84c74b409b2b7c304625301c986a2a44ae9fc29d93a097d3125
 Description: the welcome tour on the first Flint desktop
  One small window, shown once after first setup: how to join Wi-Fi, where
  Help is, and two things worth doing now: a recovery key and a backup stick.
+ It also says whether the stick is ready: the apps still coming in, whether
+ the recovery key was checked, and which spare sticks are up to date.
  It stays in the Start menu as "Welcome to Flint".
+
+Package: libplymouth5
+Architecture: amd64
+Version: 24.004.60-5+0flint1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: plymouth
+Maintainer: Laurent Bigonville <bigon@debian.org>
+Installed-Size: 489
+Depends: libc6 (>= 2.38), libevdev2 (>= 0.9.1), libpng16-16t64 (>= 1.6.46), libudev1 (>= 183), libxkbcommon0 (>= 0.5.0)
+Breaks: plymouth (<< 0.9.2-1~)
+Replaces: plymouth (<< 0.9.2-1~)
+Filename: pool/main/f/libplymouth5/libplymouth5_24.004.60-5+0flint1_amd64.deb
+Size: 126136
+MD5sum: f0f226a7cc3c5e9138db8c2c9fd42a61
+SHA1: 9916f2e8787556aab8debf23717c143d59ec8363
+SHA256: da479e50b630f5fa5130e4cfde1c6ddd78d82e0f5f79beca8ab7b4c55805c212
+SHA512: d8404e38dcb84d599632880786778a26f90240fbccb88984bbf40eb9c9c55c3b82e6a9f03df8cb509d834a23f227356a3499c998a80ae632cad5601b1d8c96a4
+Homepage: https://www.freedesktop.org/wiki/Software/Plymouth
+Description: graphical boot animation and logger - shared libraries
+ Plymouth is an application that runs very early in the boot process
+ (even before the root filesystem is mounted!) that provides a graphical
+ boot animation while the boot process happens in the background.
+ .
+ This package contains the shared libraries.
+
+Package: libplymouth5
+Architecture: amd64
+Version: 24.004.60-5+0flint2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: plymouth
+Maintainer: Laurent Bigonville <bigon@debian.org>
+Installed-Size: 489
+Depends: libc6 (>= 2.38), libevdev2 (>= 0.9.1), libpng16-16t64 (>= 1.6.46), libudev1 (>= 183), libxkbcommon0 (>= 0.5.0)
+Breaks: plymouth (<< 0.9.2-1~)
+Replaces: plymouth (<< 0.9.2-1~)
+Filename: pool/main/f/libplymouth5/libplymouth5_24.004.60-5+0flint2_amd64.deb
+Size: 126188
+MD5sum: ef6618f22e27773b68e6760c9efffc06
+SHA1: 469e49281085330ac253530b58f5b7fac4e0644e
+SHA256: 5720ffd515d2c3a66bc9300025b001d7d6d025fe7562ad543e84e0e1b37221d7
+SHA512: 91c8f51f81308dc9abe7052cacd848247538e4f130d52366e79f3c11d0341312670e7b20f71ffb3cc399b77a93d963ac9cba592fe0a1f08dd93c3543b075bbab
+Homepage: https://www.freedesktop.org/wiki/Software/Plymouth
+Description: graphical boot animation and logger - shared libraries
+ Plymouth is an application that runs very early in the boot process
+ (even before the root filesystem is mounted!) that provides a graphical
+ boot animation while the boot process happens in the background.
+ .
+ This package contains the shared libraries.
+
+Package: plymouth-label
+Architecture: amd64
+Version: 24.004.60-5+0flint1
+Priority: optional
+Section: misc
+Source: plymouth
+Maintainer: Laurent Bigonville <bigon@debian.org>
+Installed-Size: 62
+Depends: plymouth (= 24.004.60-5+0flint1), libc6 (>= 2.38), libcairo2 (>= 1.14.0), libfreetype6 (>= 2.2.1), libglib2.0-0t64 (>= 2.12.0), libpango-1.0-0 (>= 1.44.3), libpangocairo-1.0-0 (>= 1.14.0), libplymouth5 (>= 23.360.11)
+Breaks: plymouth-themes (<< 0.9.2-5~)
+Replaces: plymouth-themes (<< 0.9.2-5~)
+Filename: pool/main/f/plymouth-label/plymouth-label_24.004.60-5+0flint1_amd64.deb
+Size: 17392
+MD5sum: 5c15590b9743ca188f3e9f591fe1719c
+SHA1: dc2045b762f956bcde4b83ef4d247f934f500dbd
+SHA256: 96332f7bd0db20a04d1afd6ecd995213608a151202e95b4667009efbd2e35cc0
+SHA512: 04fd50e7febe2cd9617dcb2129259cf9c41e62db646765e2048cfbd6ba7168246fb1ce1bafc25d635d523f6d8abb7f80898dedb920d75fd79a672d2d3bf18035
+Homepage: https://www.freedesktop.org/wiki/Software/Plymouth
+Description: boot animation, logger and I/O multiplexer - label control
+ Plymouth provides a boot-time I/O multiplexing framework - the most obvious
+ use for which is to provide an attractive graphical animation in place of
+ the text messages that normally get shown during boot. (The messages are
+ instead redirected to a logfile for later viewing.) However, in event-driven
+ boot systems Plymouth can also usefully handle user interaction such as
+ password prompts for encrypted file systems.
+ .
+ This package contains the label control, used by various graphical themes
+ to render text.
+
+Package: plymouth-label
+Architecture: amd64
+Version: 24.004.60-5+0flint2
+Priority: optional
+Section: misc
+Source: plymouth
+Maintainer: Laurent Bigonville <bigon@debian.org>
+Installed-Size: 62
+Depends: plymouth (= 24.004.60-5+0flint2), libc6 (>= 2.38), libcairo2 (>= 1.14.0), libfreetype6 (>= 2.2.1), libglib2.0-0t64 (>= 2.12.0), libpango-1.0-0 (>= 1.44.3), libpangocairo-1.0-0 (>= 1.14.0), libplymouth5 (>= 23.360.11)
+Breaks: plymouth-themes (<< 0.9.2-5~)
+Replaces: plymouth-themes (<< 0.9.2-5~)
+Filename: pool/main/f/plymouth-label/plymouth-label_24.004.60-5+0flint2_amd64.deb
+Size: 17492
+MD5sum: d0ac663ccdfa9091a167bccad2a8400b
+SHA1: 63ad1dc83fdbeaa267409385a702b8cebefebe99
+SHA256: 810f22eeb8805d1e07f417105618266672d721891cb493c8656049c3c56ae25b
+SHA512: d8fa02c49c6d5d4943d61c2b0a0f926cb2ac56d112b2c2eb408b974a2c8256815223ff21c1a29bcc72c78a1f6feb98a4a0fa525974e2c7c25c086753fb1e1a94
+Homepage: https://www.freedesktop.org/wiki/Software/Plymouth
+Description: boot animation, logger and I/O multiplexer - label control
+ Plymouth provides a boot-time I/O multiplexing framework - the most obvious
+ use for which is to provide an attractive graphical animation in place of
+ the text messages that normally get shown during boot. (The messages are
+ instead redirected to a logfile for later viewing.) However, in event-driven
+ boot systems Plymouth can also usefully handle user interaction such as
+ password prompts for encrypted file systems.
+ .
+ This package contains the label control, used by various graphical themes
+ to render text.
+
+Package: plymouth-themes
+Architecture: amd64
+Version: 24.004.60-5+0flint1
+Priority: optional
+Section: misc
+Source: plymouth
+Maintainer: Laurent Bigonville <bigon@debian.org>
+Installed-Size: 1129
+Provides: plymouth-theme, plymouth-themes-all, plymouth-themes-fade-in, plymouth-themes-glow, plymouth-themes-script, plymouth-themes-solar, plymouth-themes-spinfinity, plymouth-themes-spinner
+Depends: fontconfig, fontconfig-config, fonts-cantarell, fonts-dejavu-core, plymouth (= 24.004.60-5+0flint1), plymouth-label (= 24.004.60-5+0flint1), libc6 (>= 2.38), libplymouth5 (>= 23.360.11)
+Conflicts: plymouth-themes-all, plymouth-themes-fade-in, plymouth-themes-glow, plymouth-themes-script, plymouth-themes-solar, plymouth-themes-spinfinity, plymouth-themes-spinner
+Breaks: libfontconfig1 (<< 2.13.0-5~), plymouth-drm (<< 0.9.0-6~)
+Replaces: plymouth-drm (<< 0.9.0-6~), plymouth-themes-all, plymouth-themes-fade-in, plymouth-themes-glow, plymouth-themes-script, plymouth-themes-solar, plymouth-themes-spinfinity, plymouth-themes-spinner
+Filename: pool/main/f/plymouth-themes/plymouth-themes_24.004.60-5+0flint1_amd64.deb
+Size: 787352
+MD5sum: 3a12df905af071f9ffe581273f9d7700
+SHA1: 3e3ac3247238414ee020ce41029e6e9bfce514d9
+SHA256: 1bf6eb00f26e5a296d6436613ca854630d4db29cadb728311a60807dc0734274
+SHA512: 239244fdcf5439de0bd0215b3e095ac92088f408ea23605f15857d74a1258ad90ab383002d21d5a3269452e54337177151419825d19172011240cfc5116b7f06
+Homepage: https://www.freedesktop.org/wiki/Software/Plymouth
+Description: boot animation, logger and I/O multiplexer - themes
+ Plymouth provides a boot-time I/O multiplexing framework - the most obvious
+ use for which is to provide an attractive graphical animation in place of
+ the text messages that normally get shown during boot. (The messages are
+ instead redirected to a logfile for later viewing.) However, in event-driven
+ boot systems Plymouth can also usefully handle user interaction such as
+ password prompts for encrypted file systems.
+ .
+ This package provides the following themes:
+ .
+  * fade-in: features a centered logo that fades in and out while stars twinkle
+    around the logo during system boot up.
+  * glow: features a pie chart as progress indicator.
+  * script: features a simple base theme.
+  * solar: features a blue flamed sun with animated solar flares.
+  * spinfinity: features a centered logo and animated spinner that spins in the
+    shape of an infinity sign.
+  * spinner: features a simple theme with a small spinner on a dark background.
+
+Package: plymouth-themes
+Architecture: amd64
+Version: 24.004.60-5+0flint2
+Priority: optional
+Section: misc
+Source: plymouth
+Maintainer: Laurent Bigonville <bigon@debian.org>
+Installed-Size: 1150
+Provides: plymouth-theme, plymouth-themes-all, plymouth-themes-fade-in, plymouth-themes-glow, plymouth-themes-script, plymouth-themes-solar, plymouth-themes-spinfinity, plymouth-themes-spinner
+Depends: fontconfig, fontconfig-config, fonts-cantarell, fonts-dejavu-core, plymouth (= 24.004.60-5+0flint2), plymouth-label (= 24.004.60-5+0flint2), libc6 (>= 2.38), libcairo2 (>= 1.7.2), libfreetype6 (>= 2.2.1), libplymouth5 (>= 23.360.11)
+Conflicts: plymouth-themes-all, plymouth-themes-fade-in, plymouth-themes-glow, plymouth-themes-script, plymouth-themes-solar, plymouth-themes-spinfinity, plymouth-themes-spinner
+Breaks: libfontconfig1 (<< 2.13.0-5~), plymouth-drm (<< 0.9.0-6~)
+Replaces: plymouth-drm (<< 0.9.0-6~), plymouth-themes-all, plymouth-themes-fade-in, plymouth-themes-glow, plymouth-themes-script, plymouth-themes-solar, plymouth-themes-spinfinity, plymouth-themes-spinner
+Filename: pool/main/f/plymouth-themes/plymouth-themes_24.004.60-5+0flint2_amd64.deb
+Size: 794920
+MD5sum: f6a5cb2e8efab6c9f7f2f14d846edd90
+SHA1: ebd28e09e7b4a5d2956468db985d47f0ca203ac8
+SHA256: f6e37f3ab66dd6f71c3d842703ccbfe66a0d9cdc17452cbd1060a2877c5b3572
+SHA512: 5b2afb6476738c9c4d775f0c58162a61f98925b3f1c107bfbbcfcf58683f784ac79182b1ded73367cccb51cc416c00ff34c64a0041610d97984e5344746ed4d2
+Homepage: https://www.freedesktop.org/wiki/Software/Plymouth
+Description: boot animation, logger and I/O multiplexer - themes
+ Plymouth provides a boot-time I/O multiplexing framework - the most obvious
+ use for which is to provide an attractive graphical animation in place of
+ the text messages that normally get shown during boot. (The messages are
+ instead redirected to a logfile for later viewing.) However, in event-driven
+ boot systems Plymouth can also usefully handle user interaction such as
+ password prompts for encrypted file systems.
+ .
+ This package provides the following themes:
+ .
+  * fade-in: features a centered logo that fades in and out while stars twinkle
+    around the logo during system boot up.
+  * glow: features a pie chart as progress indicator.
+  * script: features a simple base theme.
+  * solar: features a blue flamed sun with animated solar flares.
+  * spinfinity: features a centered logo and animated spinner that spins in the
+    shape of an infinity sign.
+  * spinner: features a simple theme with a small spinner on a dark background.
+
+Package: plymouth
+Architecture: amd64
+Version: 24.004.60-5+0flint1
+Priority: optional
+Section: misc
+Maintainer: Laurent Bigonville <bigon@debian.org>
+Installed-Size: 763
+Depends: init-system-helpers (>= 1.18), initramfs-tools | dracut, systemd (>= 232-8~) | elogind, udev (>= 232-8~), libc6 (>= 2.38), libdrm2 (>= 2.4.47), libplymouth5 (>= 23.360.11)
+Suggests: desktop-base, plymouth-themes
+Conflicts: console-common
+Breaks: mawk (<< 1.3.4), plymouth-drm (<< 0.9.0-6~), plymouth-themes (<< 0.9.0-8~)
+Replaces: plymouth-drm (<< 0.9.0-6~), plymouth-themes (<< 0.9.0-8~)
+Filename: pool/main/f/plymouth/plymouth_24.004.60-5+0flint1_amd64.deb
+Size: 142456
+MD5sum: 995b925ca73e4d28c7d8b7c6379f086f
+SHA1: aaafd0a23af7e6fa3a7e620d01f744cf18d00b72
+SHA256: bc22bd36226e0f1adaf889d4ebcb2e589e90a5c80ed071974d969821579eda61
+SHA512: 5e304d693e5861457508495b432653546f1e960292a3b1438214bdc455268483e02f94fbc2ec0417503b6f440330cf5a44f03ccfd2089ec4846dcf54d6bed734
+Homepage: https://www.freedesktop.org/wiki/Software/Plymouth
+Description: boot animation, logger and I/O multiplexer
+ Plymouth provides a boot-time I/O multiplexing framework - the most obvious
+ use for which is to provide an attractive graphical animation in place of
+ the text messages that normally get shown during boot. (The messages are
+ instead redirected to a logfile for later viewing.) However, in event-driven
+ boot systems Plymouth can also usefully handle user interaction such as
+ password prompts for encrypted file systems.
+ .
+ This package provides the basic framework, enabling a text-mode animation.
+
+Package: plymouth
+Architecture: amd64
+Version: 24.004.60-5+0flint2
+Priority: optional
+Section: misc
+Maintainer: Laurent Bigonville <bigon@debian.org>
+Installed-Size: 763
+Depends: init-system-helpers (>= 1.18), initramfs-tools | dracut, systemd (>= 232-8~) | elogind, udev (>= 232-8~), libc6 (>= 2.38), libdrm2 (>= 2.4.47), libplymouth5 (>= 23.360.11)
+Suggests: desktop-base, plymouth-themes
+Conflicts: console-common
+Breaks: mawk (<< 1.3.4), plymouth-drm (<< 0.9.0-6~), plymouth-themes (<< 0.9.0-8~)
+Replaces: plymouth-drm (<< 0.9.0-6~), plymouth-themes (<< 0.9.0-8~)
+Filename: pool/main/f/plymouth/plymouth_24.004.60-5+0flint2_amd64.deb
+Size: 142092
+MD5sum: 57b9178b9e629d2a361bc9bdf16c086d
+SHA1: 4ff465e4c347d574199ea197a0e884cd6464161f
+SHA256: 1bd13957e5d65b26c7ca6082960d6650661bae7ac3689f00cc9bfc9f51cbe9b6
+SHA512: 7fd0a69e380a4822d3a9bebad7290e0f068c132ea08fe73eb9b644718dc3551fc23b6e550f27d1f5260edbfc2e94aaf7a12d9917fe373af1f87ed312305f4cbb
+Homepage: https://www.freedesktop.org/wiki/Software/Plymouth
+Description: boot animation, logger and I/O multiplexer
+ Plymouth provides a boot-time I/O multiplexing framework - the most obvious
+ use for which is to provide an attractive graphical animation in place of
+ the text messages that normally get shown during boot. (The messages are
+ instead redirected to a logfile for later viewing.) However, in event-driven
+ boot systems Plymouth can also usefully handle user interaction such as
+ password prompts for encrypted file systems.
+ .
+ This package provides the basic framework, enabling a text-mode animation.
 
