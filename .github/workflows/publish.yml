@@ -1,0 +1,289 @@
+# Publishes Flint's signed update source: builds Flint's packages from
+# Subterfugus/flint, signs the repository with Flint's update key and commits
+# the result to this repository's main branch, which GitHub Pages serves at
+# https://subterfugus.github.io/flint-apt/ (where every Flint stick looks).
+#
+# THE OWNER'S BUTTON: Actions > "Publish Flint's updates" > Run workflow
+# (branch main, Flint branch main). That is a REAL publication.
+#
+# Two modes:
+#   real  started by hand (workflow_dispatch) on this repository's main.
+#         Needs the repository secrets FLINT_SIGNING_KEY (the passphrase-
+#         protected secret key, armored) and FLINT_SIGNING_PASSPHRASE.
+#         Builds, checks, signs, verifies with the public key in Flint's
+#         repository (tools/repo/keys/), commits as github-actions[bot],
+#         pushes main, waits for GitHub Pages and checks the live source the
+#         way a stick does (tools/repo/check-repo.sh).
+#   test  a push to a claude/** branch that changes this file, or a manual
+#         start on any branch but main. Does everything except commit and
+#         push: it never changes main. With the secrets it signs with the
+#         real key (the result stays on the runner and is wiped); without
+#         them it signs with a THROW-AWAY key made for the run, so the whole
+#         path (build, index, sign, verify) is still exercised.
+#         Flint is built from the Flint branch with the same name as this
+#         branch if there is one, else from Flint's main. build-repo.sh
+#         publishes only Flint's main: off main, the dry run's only accepted
+#         refusals are the two that say so (as in Flint's build.yml), and the
+#         signed run then treats the checked-out commit as "main", with the
+#         checkout standing in for GitHub (test mode only; the log says so).
+#
+# The signing key lives only in a temporary GnuPG folder in memory
+# (/dev/shm), the passphrase only in a file there (gpg's loopback mode, never
+# on a command line); both are wiped at the end, whatever happened.
+# Everything build-repo.sh refuses (docs/design/flint-apt-repo.md in Flint)
+# stops a real publication.
+name: Publish Flint's updates
+
+on:
+  workflow_dispatch:
+    inputs:
+      flint_ref:
+        description: "Flint branch to build from (leave it as main)"
+        required: true
+        default: main
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/publish.yml']
+
+permissions:
+  contents: write     # commit and push the published files (real mode only)
+  pages: write        # ask GitHub Pages to rebuild if it is slow to notice
+
+# Never two publications (or a test and a publication) at once.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build, sign and publish
+    runs-on: ubuntu-24.04
+    # Debian 13, like the sticks: flint-unplugd is compiled C (static), and
+    # dpkg/xz are the ones the published packages have always been made with.
+    container: debian:trixie
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      MODE: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') && 'real' || 'test' }}
+      FLINT_URL: https://github.com/Subterfugus/flint.git
+      LIVE_URL: https://subterfugus.github.io/flint-apt/
+    steps:
+      - name: Install tools
+        run: |
+          apt-get update -q
+          apt-get install -y -q --no-install-recommends git ca-certificates gnupg gpgv \
+              apt-utils xz-utils dpkg-dev gcc libc6-dev binutils python3 curl
+          git config --global --add safe.directory '*'
+          echo "mode: $MODE"
+
+      - name: Check out this repository
+        uses: actions/checkout@v4
+        with:
+          path: flint-apt
+          fetch-depth: 0
+
+      - name: Check out Flint
+        env:
+          INPUT_REF: ${{ inputs.flint_ref }}
+          APT_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_REF:-}" ]; then
+              ref=$INPUT_REF
+          elif git ls-remote --exit-code --heads "$FLINT_URL" "refs/heads/$APT_BRANCH" > /dev/null; then
+              ref=$APT_BRANCH       # (test mode: the Flint branch of the same name)
+          else
+              ref=main
+          fi
+          # A full clone (build-debs.sh refuses shallow ones), on a local branch
+          # of that name: build-debs.sh records it, build-repo.sh wants "main".
+          git clone --quiet --branch "$ref" "$FLINT_URL" flint
+          echo "FLINT_REF=$ref" >> "$GITHUB_ENV"
+          echo "FLINT_COMMIT=$(git -C flint rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "Flint: $ref at $(git -C flint log -1 --format='%h %s')"
+
+      - name: Flint's publishing tests
+        working-directory: flint
+        run: |
+          set -euo pipefail
+          for t in tools/repo/test-build-debs.sh tools/repo/test-build-repo.sh; do
+              if [ -f "$t" ]; then bash "$t"; else echo "($t isn't in this Flint commit)"; fi
+          done
+
+      - name: Build Flint's packages
+        working-directory: flint
+        run: bash packages/build-debs.sh
+
+      - name: Check everything (dry run)
+        # A real publication accepts no refusal at all. A test off Flint's
+        # main accepts only the two refusals for "not main".
+        working-directory: flint
+        run: |
+          set +e
+          tools/repo/build-repo.sh --dry-run --repo "$GITHUB_WORKSPACE/flint-apt" 2>&1 \
+              | grep -v '^tar: ' | tee "$RUNNER_TEMP/dry-run.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          [ "$status" -ne 0 ] || exit 0
+          if [ "$MODE" = real ] || [ "$FLINT_REF" = main ]; then
+              echo "::error::build-repo.sh refused (see above); nothing was published"
+              exit "$status"
+          fi
+          grep -q '^build-repo: dry run: the unsigned result is in' "$RUNNER_TEMP/dry-run.log" \
+              || { echo "::error::the dry run stopped before its end"; exit "$status"; }
+          others=$(grep 'REFUSED:' "$RUNNER_TEMP/dry-run.log" \
+              | grep -v "only 'main' is published" \
+              | grep -v "isn't on the main branch of" || true)
+          if [ -n "$others" ]; then
+              echo "::error::the dry run refused something besides 'not main':"
+              echo "$others"
+              exit 1
+          fi
+          echo "TEST MODE: only the expected refusals for Flint branch $FLINT_REF, which isn't main"
+
+      - name: Signing key
+        env:
+          FLINT_SIGNING_KEY: ${{ secrets.FLINT_SIGNING_KEY }}
+          FLINT_SIGNING_PASSPHRASE: ${{ secrets.FLINT_SIGNING_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          fail() { echo "::error::$*"; exit 1; }
+          W=$(mktemp -d /dev/shm/flint-publish.XXXXXX)
+          echo "W=$W" >> "$GITHUB_ENV"
+          mkdir -m 700 "$W/gnupg"
+          export GNUPGHOME=$W/gnupg
+          # The key the sticks trust: the one public key in Flint's repository.
+          keyring=$GITHUB_WORKSPACE/flint/tools/repo/keys/flint-archive-keyring.pgp
+          fprs=$(gpg --batch --show-keys --with-colons "$keyring" 2>/dev/null | awk -F: '/^pub/ {p = 1; next} p && /^fpr/ {print $10; p = 0}')
+          [ "$(echo "$fprs" | grep -c .)" = 1 ] || fail "Flint's keyring should hold exactly one key; it holds: ${fprs:-none}"
+          if [ -n "$FLINT_SIGNING_KEY" ] && [ -n "$FLINT_SIGNING_PASSPHRASE" ]; then
+              # printf is a shell builtin: the secrets are on no command line.
+              printf '%s\n' "$FLINT_SIGNING_KEY" | gpg --batch --quiet --import 2>/dev/null \
+                  || fail "FLINT_SIGNING_KEY doesn't import as a key; paste the WHOLE text of the .asc file, BEGIN and END lines included"
+              p=${FLINT_SIGNING_PASSPHRASE%$'\n'}
+              printf '%s\n' "$p" > "$W/pass"
+              unset p FLINT_SIGNING_KEY FLINT_SIGNING_PASSPHRASE
+              gpg --batch --list-secret-keys "$fprs" > /dev/null 2>&1 \
+                  || fail "FLINT_SIGNING_KEY isn't the secret half of the key in Flint's tools/repo/keys/ ($fprs)"
+              echo "KEY_FPR=$fprs" >> "$GITHUB_ENV"
+              echo "PUBKEY=$keyring" >> "$GITHUB_ENV"
+              echo "KEY_KIND=real" >> "$GITHUB_ENV"
+              echo "signing with Flint's update key $fprs (from the repository secrets)"
+          elif [ -n "$FLINT_SIGNING_KEY$FLINT_SIGNING_PASSPHRASE" ]; then
+              fail "only one of the secrets FLINT_SIGNING_KEY and FLINT_SIGNING_PASSPHRASE is set; both are needed"
+          elif [ "$MODE" = real ]; then
+              fail "the repository secrets FLINT_SIGNING_KEY and FLINT_SIGNING_PASSPHRASE are missing (Settings > Secrets and variables > Actions); nothing was published"
+          else
+              head -c 32 /dev/urandom | base64 > "$W/pass"
+              gpg --batch --quiet --pinentry-mode loopback --passphrase-file "$W/pass" \
+                  --quick-gen-key "Flint THROW-AWAY test key (not Flint's key)" ed25519 sign never 2>/dev/null
+              tfpr=$(gpg --batch --list-keys --with-colons 2>/dev/null | awk -F: '/^fpr/ {print $10; exit}')
+              gpg --batch --export "$tfpr" > "$W/throwaway.pgp"
+              echo "KEY_FPR=$tfpr" >> "$GITHUB_ENV"
+              echo "PUBKEY=$W/throwaway.pgp" >> "$GITHUB_ENV"
+              echo "KEY_KIND=throwaway" >> "$GITHUB_ENV"
+              echo "::warning::TEST MODE without the secrets: signing with a THROW-AWAY key made for this run ($tfpr), NOT Flint's key. Nothing is published."
+          fi
+
+      - name: Sign and verify
+        working-directory: flint
+        run: |
+          set -euo pipefail
+          export GNUPGHOME=$W/gnupg
+          args=(--key "$KEY_FPR" --passphrase-file "$W/pass" --repo "$GITHUB_WORKSPACE/flint-apt")
+          [ "$KEY_KIND" = real ] || args+=(--pubkey "$PUBKEY")
+          if [ "$MODE" = test ] && [ "$FLINT_REF" != main ]; then
+              # TEST MODE ONLY: build-repo.sh publishes nothing but Flint's main,
+              # as GitHub has it. To exercise signing anyway, call this commit
+              # "main" (same packages; only flint-build-info.txt's branch line
+              # changes) and let this checkout stand in for GitHub.
+              echo "TEST MODE: treating Flint $FLINT_REF ($FLINT_COMMIT) as main, with the checkout as the source repository"
+              git checkout -q -B main
+              bash packages/build-debs.sh > /dev/null
+              args+=(--source-repo "$PWD")
+          fi
+          tools/repo/build-repo.sh "${args[@]}" 2>&1 | grep -v '^tar: '
+          [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+          echo
+          echo "The result, as a stick sees it, with the public key alone ($KEY_KIND key):"
+          tools/repo/check-repo.sh --pubkey "$PUBKEY" "$GITHUB_WORKSPACE/flint-apt"
+
+      - name: What changes in this repository
+        working-directory: flint-apt
+        run: |
+          set -euo pipefail
+          git add -A
+          git status --short
+          echo
+          git diff --cached --stat | tail -n 60
+          # Publishing never touches the README or this workflow.
+          if ! git diff --cached --quiet HEAD -- README.md .github; then
+              echo "::error::the publication would change README.md or .github; refusing"
+              exit 1
+          fi
+          if [ "$MODE" = test ]; then
+              echo "TEST MODE ($KEY_KIND key): stopping here. Nothing was committed or pushed."
+          fi
+
+      - name: Commit and push (real mode)
+        if: env.MODE == 'real'
+        working-directory: flint-apt
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "Publish $(date -u +%Y-%m-%d) from flint ${FLINT_COMMIT:0:7}" \
+              -m "Built, signed and checked by .github/workflows/publish.yml from Subterfugus/flint@$FLINT_COMMIT ($FLINT_REF). Run: $RUN_URL"
+          git push origin HEAD:main
+          git log -1 --format='published as %H'
+
+      - name: Wait for GitHub Pages and check the live source (real mode)
+        if: env.MODE == 'real'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          want=$GITHUB_WORKSPACE/flint-apt/dists/trixie/InRelease
+          live=$RUNNER_TEMP/live-InRelease
+          for i in $(seq 1 48); do                 # up to about 12 minutes
+              if curl -fsS --max-time 20 -H 'Cache-Control: no-cache' \
+                      "${LIVE_URL}dists/trixie/InRelease?run=$GITHUB_RUN_ID-$i" -o "$live" 2>/dev/null \
+                      && cmp -s "$live" "$want"; then
+                  echo "GitHub Pages serves the new index (after about $((i * 15)) s)"
+                  break
+              fi
+              if [ "$i" = 16 ]; then
+                  echo "still the old index after 4 minutes: asking GitHub Pages to rebuild"
+                  curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+                      "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || true
+              fi
+              [ "$i" != 48 ] || { echo "::error::GitHub Pages didn't serve the new index within 12 minutes. The commit is pushed; run tools/repo/check-repo.sh later."; exit 1; }
+              sleep 15
+          done
+          for i in 1 2 3 4 5; do
+              if bash "$GITHUB_WORKSPACE/flint/tools/repo/check-repo.sh"; then exit 0; fi
+              echo "(check-repo.sh failed, try $i of 5; waiting for the packages to be served too)"
+              sleep 30
+          done
+          echo "::error::the live source failed check-repo.sh"
+          exit 1
+
+      - name: Wipe the key
+        if: always()
+        run: |
+          for d in /dev/shm/flint-publish.*; do
+              [ -d "$d" ] || continue
+              gpgconf --homedir "$d/gnupg" --kill all 2>/dev/null || true
+              find "$d" -type f -exec shred -u {} + 2>/dev/null || true
+              rm -rf "$d"
+          done
+          if ls -d /dev/shm/flint-publish.* > /dev/null 2>&1; then
+              echo "::error::something was left behind"
+              exit 1
+          fi
+          echo "wiped"
