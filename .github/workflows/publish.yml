@@ -289,3 +289,4 @@ jobs:
               exit 1
           fi
           echo "wiped"
+# Rehearsed with the real key on 2026-12-20.
