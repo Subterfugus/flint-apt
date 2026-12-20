@@ -31,7 +31,9 @@
 # (/dev/shm), the passphrase only in a file there (gpg's loopback mode, never
 # on a command line); both are wiped at the end, whatever happened.
 # Everything build-repo.sh refuses (docs/design/flint-apt-repo.md in Flint)
-# stops a real publication.
+# stops a real publication. Before the first publication with the new key,
+# read "The update key changed" in README.md: sticks set up before 2026-12-20
+# need the one-time command there.
 name: Publish Flint's updates
 
 on:
