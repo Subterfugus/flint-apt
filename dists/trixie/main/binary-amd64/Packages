@@ -69,19 +69,19 @@ Description: Flint's own update source: its address, signing key and limits
 
 Package: flint-backup
 Architecture: all
-Version: 1.0+20261220.191939.g281d0af
+Version: 1.0+20261221.055738.ge425eda
 Priority: optional
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 413
-Depends: flint-boot, flint-unlock, flint-hostguard, flint-system, btrfs-progs, dracut, util-linux-extra, cryptsetup, gdisk, dosfstools, e2fsprogs, rsync, grub2-common, util-linux, coreutils, dpkg, procps, udev, systemd, udisks2, python3, python3-dbus, python3-gi, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets, polkitd, dbus, libnotify-bin, xdg-utils, init-system-helpers
-Filename: pool/main/f/flint-backup/flint-backup_1.0+20261220.191939.g281d0af_all.deb
-Size: 94872
-MD5sum: c8f111cd0a76e0a0d7c8a10a6efbb48f
-SHA1: 505e353160c4466e569b91430947d77c3d93fe47
-SHA256: 57dd82e8c4b61a217e1afc13e9ee74a6393ad68ccc8c9038f8a4dfb83d0b07ef
-SHA512: 11dab4411ed0a5d082fe5af73d5f0f078675170ba6d249ab8d18f5e462f0ae29bf0e4b14b4698c7223cd97ccfce86b2e6f00c62dba7aa6d2b4b4b044f08244a3
-Description: Back up Flint to a spare stick, and repair a stick from its spare
+Installed-Size: 526
+Depends: flint-boot, flint-unlock, flint-hostguard, flint-system, btrfs-progs, dracut, util-linux-extra, cryptsetup, gdisk, dosfstools, e2fsprogs, rsync, grub2-common, util-linux, coreutils, dpkg, procps, udev, systemd, udisks2, python3, python3-dbus, python3-gi, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets, polkitd, dbus, libnotify-bin, xdg-utils, init-system-helpers, openssh-client, zstd, ca-certificates
+Filename: pool/main/f/flint-backup/flint-backup_1.0+20261221.055738.ge425eda_all.deb
+Size: 116384
+MD5sum: 7b16275da588bc4920f6f144be7a2108
+SHA1: b417914d2d7043f1c6586e6ae9db1e1cdfe48963
+SHA256: cb68bce0214c7116c5e6767c0e331755dc8cc19dc9657ecd5c8185baf03dc1fb
+SHA512: 979e77b3bdffd234d0f14e0a79e2f8df2e1a9aafb751f18cd0fd178fcdaa9d498ff444e9cf8620accb2f113e8bf1557a7e93b88cdb45308e53359558351d3d4a
+Description: Back up Flint to a spare stick, repair a stick from its spare, make a new Flint stick
  Plug in a second USB stick and choose Back up. The result is a spare that
  starts on its own on any PC, with everything on it and the same password.
  .
@@ -93,6 +93,9 @@ Description: Back up Flint to a spare stick, and repair a stick from its spare
     named and asked about first
   * started from the spare, it checks and repairs the start-up files or the
     lock of the other stick, and saves the files of a stick that is failing
+  * Make a Flint stick puts a new, blank Flint on another USB stick, for a
+    friend or for yourself: the newest release, checked against Flint's
+    release key while it is downloaded and written, then read back
 
 Package: flint-boot
 Architecture: all
@@ -134,19 +137,19 @@ Description: Flint's start-up files, updated so that the stick always starts
 
 Package: flint-desktop
 Architecture: all
-Version: 1.0+20261220.191939.g281d0af
+Version: 1.0+20261221.035959.ge25e1ee
 Priority: optional
 Section: x11
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 380
+Installed-Size: 382
 Depends: flint-theme (>= 1.1), flint-unlock, plasma-desktop, plasma-workspace, kwin-wayland, plasma-nm, plasma-pa, powerdevil, libkf6config-bin, xdg-user-dirs, python3, python3-dbus, kdialog, udisks2, exfatprogs, dosfstools, util-linux, kde-cli-tools, procps, network-manager, libglib2.0-bin, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets, flatpak, init-system-helpers, systemd, apt, dpkg, polkitd, pkexec, fuse3, libfuse2t64, pulseaudio-utils, python3-gi, gir1.2-glib-2.0, systemsettings
 Recommends: fcitx5, orca, dolphin, plasma-discover, kamoso, plasma-systemmonitor
-Filename: pool/main/f/flint-desktop/flint-desktop_1.0+20261220.191939.g281d0af_all.deb
-Size: 91792
-MD5sum: 5eab493bdc5e891dc7ca69d7393bd28c
-SHA1: 3ac5aa690875953cc7dd66ec30b7235cf6027555
-SHA256: 6772c9c6e0cebeb3ac46359f98faf446985fcdf74989cebb809b8e142c401fe4
-SHA512: d26535eaa5b4185bbe023b63c6bdeaacd136939ee8ba86f32b9c194b5f6abf8dcd05bb13f8bcc41767f4de3ff77d0be70d676dd5cab6a0307eea71f72112cd2c
+Filename: pool/main/f/flint-desktop/flint-desktop_1.0+20261221.035959.ge25e1ee_all.deb
+Size: 92232
+MD5sum: 490d1c865b2b1b727203fd570a8b56d7
+SHA1: 93c28c7b286f8fd7ef733bc656f23101416c1c4c
+SHA256: aee27503f0da27481eb4f27bc58175274b73a83a1c2d5aabd6ea72271dfcbc45
+SHA512: c5d94f67180f920e47549c755853c6ede202961efefaa6c4f0d75d98c489ea8992e33355ca3c0f17ea5e808ac240ef3f17b4b9f5d1f985e9a02ec1d64f715836
 Description: Flint's desktop layout and behaviour, easy for Windows users
  Sets up Plasma so it feels familiar to Windows 11 users, for every new user:
  .

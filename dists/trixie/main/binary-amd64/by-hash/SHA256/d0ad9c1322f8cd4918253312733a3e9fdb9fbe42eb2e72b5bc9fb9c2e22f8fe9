@@ -1,17 +1,17 @@
 Package: flint-apps
 Architecture: all
-Version: 1.0+20261217.045544.g6b905c5
+Version: 1.0+20261220.191939.g281d0af
 Priority: optional
 Section: misc
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 282
 Depends: python3, python3-dbus, gnupg, flatpak, packagekit-tools, network-manager, init-system-helpers, python3-gi, gir1.2-glib-2.0, python3-pyside6.qtwidgets, python3-pyside6.qtwebenginewidgets, python3-pyside6.qtwebenginecore, btrfs-progs
-Filename: pool/main/f/flint-apps/flint-apps_1.0+20261217.045544.g6b905c5_all.deb
-Size: 67264
-MD5sum: 54385d768129499d0e87e2423428d9a6
-SHA1: 13474ae5bfeaa33327d0db2a9428e2970fa70fae
-SHA256: b2dd241f966d81351c4def76322a4a8bb0c1ca43925d6a6f9af94d676a1a8547
-SHA512: c891e9994189cca65d940689bdeb004b1399a383588084104766a846f631c4182368a9fcdd93e10e7b1082535609445ca13981735857a91d2add00404b88f3c9
+Filename: pool/main/f/flint-apps/flint-apps_1.0+20261220.191939.g281d0af_all.deb
+Size: 67276
+MD5sum: 63629a0cca7317de6abc98a3a38bf55c
+SHA1: ec78fe0776e4f4147cbe4d260a76b0a2679b67cc
+SHA256: 377281445e2a75bf6910d617efef09b6532ef48c7c6a0786cd6736c6a8967942
+SHA512: 7f9646003197f1f52470e88736667c9961866008cd4af65c6adeec0c3dbdc18b416acfdf2247857e67fedf4ea8ef4c1b1f8d3c6184a5fc4eb3e18f99db29eab0
 Description: Flint's app setup: defaults, first-start answers, app updates
  How Flint's apps are set up, so they open the right files and start
  without questions:
@@ -39,17 +39,17 @@ Description: Flint's app setup: defaults, first-start answers, app updates
 
 Package: flint-archive-keyring
 Architecture: all
-Version: 1.0+20261213.185848.g4df3db0
+Version: 1.0+20261220.192440.g16d4b88
 Priority: optional
 Section: misc
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 16
-Filename: pool/main/f/flint-archive-keyring/flint-archive-keyring_1.0+20261213.185848.g4df3db0_all.deb
-Size: 3428
-MD5sum: 410eed5f4b7c9ddf6135b290ea99445a
-SHA1: 290e5c5be1dfcbd5a30aa68879a762930e832dfd
-SHA256: 244ee381862e689abaa0daa778bda9f37f59dcbc018912be4d0d76d5d277a6ec
-SHA512: 8ab0a7b253f36700f6ea16ee4892b59d021af5e5d1752d715d703e02a71d64b97fb2b910f6dd6fc984b88d5020c153c909cfce775ea5d2ad5055d9d7897eeb14
+Filename: pool/main/f/flint-archive-keyring/flint-archive-keyring_1.0+20261220.192440.g16d4b88_all.deb
+Size: 3432
+MD5sum: 53c441b6e3b764349cfc11628f18aa7b
+SHA1: 138d06a5f53f310dca26bf7596b174302fb51c2a
+SHA256: eb513b5abd020558c5ae63dc430ea6ab07529d389e4f9ef059337e2d7e3fd087
+SHA512: 07a10255c1f96d65fd1aecc3836b112927c4ad4aeabbf900472c192f62eb9ed11cfc864ac028ce4a5ce4c9778cefc83fb745fbc04f0d2e6a563c3a78fa07213e
 Description: Flint's own update source: its address, signing key and limits
  Lets this computer receive fixes to Flint's own parts from Flint's online
  source, like Debian's updates: they download by themselves, the App Store
@@ -69,19 +69,19 @@ Description: Flint's own update source: its address, signing key and limits
 
 Package: flint-backup
 Architecture: all
-Version: 1.0+20261217.045544.g6b905c5
+Version: 1.0+20261221.055738.ge425eda
 Priority: optional
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 413
-Depends: flint-boot, flint-unlock, flint-hostguard, flint-system, btrfs-progs, dracut, util-linux-extra, cryptsetup, gdisk, dosfstools, e2fsprogs, rsync, grub2-common, util-linux, coreutils, dpkg, procps, udev, systemd, udisks2, python3, python3-dbus, python3-gi, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets, polkitd, dbus, libnotify-bin, xdg-utils, init-system-helpers
-Filename: pool/main/f/flint-backup/flint-backup_1.0+20261217.045544.g6b905c5_all.deb
-Size: 94884
-MD5sum: e270cc5d0fc57096e6bc8737766f236f
-SHA1: dcc1bd9489a9eb85d76a3939a87bff8a0ebb5c29
-SHA256: 8bfe3534b1c02a4978b9975e61d7691dda3126e0e31c9dac271645d92c50abdf
-SHA512: d0161420d0861d946ea4bc749503463d6177bd639d0efbdbcbef8cb3331cbbe65dc78191b3c28ac53e6eef4100f6746904e19e989710efc49854fe8cdb0c8e80
-Description: Back up Flint to a spare stick, and repair a stick from its spare
+Installed-Size: 526
+Depends: flint-boot, flint-unlock, flint-hostguard, flint-system, btrfs-progs, dracut, util-linux-extra, cryptsetup, gdisk, dosfstools, e2fsprogs, rsync, grub2-common, util-linux, coreutils, dpkg, procps, udev, systemd, udisks2, python3, python3-dbus, python3-gi, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets, polkitd, dbus, libnotify-bin, xdg-utils, init-system-helpers, openssh-client, zstd, ca-certificates
+Filename: pool/main/f/flint-backup/flint-backup_1.0+20261221.055738.ge425eda_all.deb
+Size: 116384
+MD5sum: 7b16275da588bc4920f6f144be7a2108
+SHA1: b417914d2d7043f1c6586e6ae9db1e1cdfe48963
+SHA256: cb68bce0214c7116c5e6767c0e331755dc8cc19dc9657ecd5c8185baf03dc1fb
+SHA512: 979e77b3bdffd234d0f14e0a79e2f8df2e1a9aafb751f18cd0fd178fcdaa9d498ff444e9cf8620accb2f113e8bf1557a7e93b88cdb45308e53359558351d3d4a
+Description: Back up Flint to a spare stick, repair a stick from its spare, make a new Flint stick
  Plug in a second USB stick and choose Back up. The result is a spare that
  starts on its own on any PC, with everything on it and the same password.
  .
@@ -93,22 +93,25 @@ Description: Back up Flint to a spare stick, and repair a stick from its spare
     named and asked about first
   * started from the spare, it checks and repairs the start-up files or the
     lock of the other stick, and saves the files of a stick that is failing
+  * Make a Flint stick puts a new, blank Flint on another USB stick, for a
+    friend or for yourself: the newest release, checked against Flint's
+    release key while it is downloaded and written, then read back
 
 Package: flint-boot
 Architecture: all
-Version: 1.0+20261218.051355.gba26751
+Version: 1.0+20261220.191939.g281d0af
 Priority: important
 Protected: yes
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 163
 Depends: bash, systemd, udev, util-linux, mount, coreutils, dpkg, debconf, dracut, grub-common, grub2-common, grub-efi-amd64-bin, grub-efi-amd64-signed, grub-pc-bin, shim-signed, shim-helpers-amd64-signed, sbsigntool, dosfstools, kwin-x11, xserver-xorg, kbd, procps, pciutils, libnotify-bin, dbus-bin, python3, polkitd | policykit-1, init-system-helpers
-Filename: pool/main/f/flint-boot/flint-boot_1.0+20261218.051355.gba26751_all.deb
-Size: 39976
-MD5sum: 74e7632d4bef07b6f021af3be82fcb55
-SHA1: f6b8b791e5f6d3e53ad76d652aad328cf6335de7
-SHA256: 8d175614031f83712b9031ea8abce891f0f528e1bdb657912357d71a974d827d
-SHA512: 4e8fd0de27562696b1afe1cf8d83a3a5e3d29a354462f1c2afa73acbd8eb2edd5bc5203a3fdad050f633ad5bc25c3a36944c039e598918cc944aebbb6b717a4b
+Filename: pool/main/f/flint-boot/flint-boot_1.0+20261220.191939.g281d0af_all.deb
+Size: 39992
+MD5sum: bb2a4b801843a905ffa5b88497c5cfd9
+SHA1: ceb7c1583f964b5cbecfe6bac4fd027bd550f2f0
+SHA256: f96e9ad321e6f13722056cedae17ede8d91a4bdc58cc20537020c3e390cc5bf1
+SHA512: a44dc1cf41a46d1c693a963b7d8b99f0facb3443ce457a268de0393c1768b2c852e78bbe7ac71224204e4399746ecaf0797f55d491f3d312ab3ec3020beed1fc
 Description: Flint's start-up files, updated so that the stick always starts
  Debian's own tools overwrite the start-up files in place. On a USB stick that
  can be pulled out at any moment, that can leave a half-written file and a
@@ -134,19 +137,19 @@ Description: Flint's start-up files, updated so that the stick always starts
 
 Package: flint-desktop
 Architecture: all
-Version: 1.0+20261218.050906.gac7cd26
+Version: 1.0+20261221.035959.ge25e1ee
 Priority: optional
 Section: x11
 Maintainer: Flint <maintainer@flint.invalid>
-Installed-Size: 380
+Installed-Size: 382
 Depends: flint-theme (>= 1.1), flint-unlock, plasma-desktop, plasma-workspace, kwin-wayland, plasma-nm, plasma-pa, powerdevil, libkf6config-bin, xdg-user-dirs, python3, python3-dbus, kdialog, udisks2, exfatprogs, dosfstools, util-linux, kde-cli-tools, procps, network-manager, libglib2.0-bin, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets, flatpak, init-system-helpers, systemd, apt, dpkg, polkitd, pkexec, fuse3, libfuse2t64, pulseaudio-utils, python3-gi, gir1.2-glib-2.0, systemsettings
 Recommends: fcitx5, orca, dolphin, plasma-discover, kamoso, plasma-systemmonitor
-Filename: pool/main/f/flint-desktop/flint-desktop_1.0+20261218.050906.gac7cd26_all.deb
-Size: 91788
-MD5sum: 81bf541284cac4e5d12784d57528ac06
-SHA1: fc42d39ff77bb36d70e0e472da592aec06eacc8a
-SHA256: 3a89fc7a45bfe8a42461a1fee522848e45f3b633b8b127e81989706b1e2a746e
-SHA512: 29aa678577fee3053a3d6a22529091eaca38cbc565f1cf27eb150a3a6f563b103dd655fcd7569f32368000b344e6e56650e16ae8cdef11c6fe987333f489157f
+Filename: pool/main/f/flint-desktop/flint-desktop_1.0+20261221.035959.ge25e1ee_all.deb
+Size: 92232
+MD5sum: 490d1c865b2b1b727203fd570a8b56d7
+SHA1: 93c28c7b286f8fd7ef733bc656f23101416c1c4c
+SHA256: aee27503f0da27481eb4f27bc58175274b73a83a1c2d5aabd6ea72271dfcbc45
+SHA512: c5d94f67180f920e47549c755853c6ede202961efefaa6c4f0d75d98c489ea8992e33355ca3c0f17ea5e808ac240ef3f17b4b9f5d1f985e9a02ec1d64f715836
 Description: Flint's desktop layout and behaviour, easy for Windows users
  Sets up Plasma so it feels familiar to Windows 11 users, for every new user:
  .
@@ -174,19 +177,19 @@ Description: Flint's desktop layout and behaviour, easy for Windows users
 
 Package: flint-firstboot
 Architecture: all
-Version: 1.0+20261218.050906.gac7cd26
+Version: 1.0+20261220.191939.g281d0af
 Priority: important
 Protected: yes
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 331
 Depends: flint-boot, flint-unlock, flint-system, flint-desktop, flint-theme (>= 1.1), flint-unplugd, cryptsetup, btrfs-progs, gdisk, util-linux, mount, e2fsprogs, dosfstools, grub2-common, dracut, systemd, udev, dbus, passwd, perl-base, locales, tzdata, libnotify-bin, python3, python3-gi, gir1.2-glib-2.0, kwin-wayland, kbd, procps, libpam-systemd, dbus-user-session, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtqml, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qt6-wayland, qt6-virtualkeyboard-plugin, fonts-noto-core, orca, speech-dispatcher, xauth, x11-xkb-utils
-Filename: pool/main/f/flint-firstboot/flint-firstboot_1.0+20261218.050906.gac7cd26_all.deb
-Size: 74212
-MD5sum: ba2c00c2a9ae3683431647f85e24dbc0
-SHA1: 2c19549e2ab6e937c80b6ff696a37698bdfeb0c9
-SHA256: 232753aec7a5fc3a153459730c3fe052aa3b2e70c08d52eca2fdcf38c40d2a05
-SHA512: 5019ce5db1635d9433afb8f7c6bd12a7c4b4a8a5b3ae9333b90c7db322bc7626e1fc148ae341ad2c80743251ebf468f306e70a37cfc16db7287678d263c420ff
+Filename: pool/main/f/flint-firstboot/flint-firstboot_1.0+20261220.191939.g281d0af_all.deb
+Size: 74200
+MD5sum: bc37f65084212685cacae1e65c7a8267
+SHA1: 2e4cfb94b2cb9924bbc55f136cb1535ca94962e2
+SHA256: 9439350536009094961f0dd7e71e83f76769d568e9e0310c4dfb3fa26aa32d91
+SHA512: d3e2173a6da83d5110e4f2c85def075314a133f3432edc46731cafd025f3c53c08d7a753d69815cf4885ecb1b87a321393fc8608d16642ba2993a2ee394f845e
 Description: first setup of a Flint stick
  A fresh stick is locked with a public key that everyone has. Before anything
  personal is written to it, first setup replaces that key:
@@ -202,18 +205,18 @@ Description: first setup of a Flint stick
 
 Package: flint-hardware
 Architecture: all
-Version: 1.0+20261213.075150.gf1d71e6
+Version: 1.0+20261220.191939.g281d0af
 Priority: optional
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 12
 Depends: firmware-intel-misc, dracut
-Filename: pool/main/f/flint-hardware/flint-hardware_1.0+20261213.075150.gf1d71e6_all.deb
+Filename: pool/main/f/flint-hardware/flint-hardware_1.0+20261220.191939.g281d0af_all.deb
 Size: 2672
-MD5sum: b410c410ead8c0b3ea6b5d6d2baebaf9
-SHA1: 97d01b8b23e37d922378452624b0e93b2b9451d7
-SHA256: b74eb0eb7f7b94ecf07146a9e5dab122c791fd441b526b5e037bd446a3749e8e
-SHA512: 9b6c986d7a793e0fda9cbfe021b8ca1f6ed9ee08dff7b0d38c8c609c47d89c31fda0c0f7e34cec8d20ca63ca8c2e9d74b863135b2dd250e3f306414157cc7b60
+MD5sum: 81824e1bdff89cbe2f6794cf49bdfb33
+SHA1: ff6886b1fd3dcbc5c4bec9d4dc77d50c0f64484a
+SHA256: 0f2d910ffd303c6338ee3dd4a9e7a841efddd1c0fe99262d3f0866318244248d
+SHA512: dcdbab44405266fe31bf0b96855b7034d97b64fd4d5b9cc31803d014ca67ce0592e98d99de4c7a88e4b05c399a3f341263f576f03dea16370b9e6556810c2b32
 Description: Flint's settings for particular hardware
  Screen rotation on Intel 2-in-1 laptops: the sensor hub's driver is kept
  out of the start-up files, so that it starts from the unlocked stick, where
@@ -221,19 +224,19 @@ Description: Flint's settings for particular hardware
 
 Package: flint-hostguard
 Architecture: all
-Version: 1.0+20261213.081059.g0e47bbf
+Version: 1.0+20261220.191939.g281d0af
 Priority: important
 Protected: yes
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 91
 Depends: systemd, udev, polkitd, util-linux, mount, udisks2, ntfs-3g, libnotify-bin
-Filename: pool/main/f/flint-hostguard/flint-hostguard_1.0+20261213.081059.g0e47bbf_all.deb
-Size: 16344
-MD5sum: 98da6aeeb84659e6a16196056b69e77b
-SHA1: 570fc58dc42029875f1660e8754d2817416f1180
-SHA256: 2f257b3e4afad028c5476ff61055c83cb2142cc92fb4c584e51bf0eff829b89b
-SHA512: 4b8671898be9a0f71d23a6eb01af8c07cf9fa3b28cf73e0b9a92ed984bb003efd69f28532a2c680cb9017cfed02fd33fd16353e68c727eab3ccc21670d73a103
+Filename: pool/main/f/flint-hostguard/flint-hostguard_1.0+20261220.191939.g281d0af_all.deb
+Size: 16336
+MD5sum: 1d49b62b106ce33baa24ece60057163b
+SHA1: 788ecdad0586734c419909ddf9d06f464fc67e71
+SHA256: f937e71be23744f47286cba05c67bc956b860af16c6e6b5b52df1cacc965950c
+SHA512: 06b7fbf7e923455e867432325daa8b261a795f99a255f3f01939c25335d8a3b3a76a41d93cdf2d1f8b9c5d97d66a71e668d00fcd40e807e4b1d907597788ea9c
 Description: Keeps Flint's hands off the host PC's disks and firmware
  Flint runs from a USB stick on other people's computers. This package makes
  sure it never changes anything on that computer:
@@ -260,18 +263,18 @@ Description: Keeps Flint's hands off the host PC's disks and firmware
 
 Package: flint-privacy
 Architecture: all
-Version: 1.0+20261213.081115.g5f526bd
+Version: 1.0+20261220.191939.g281d0af
 Priority: optional
 Section: net
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 71
 Depends: network-manager, network-manager-config-connectivity-debian, systemd-resolved, firewalld, systemd-timesyncd, nftables, python3, passwd
-Filename: pool/main/f/flint-privacy/flint-privacy_1.0+20261213.081115.g5f526bd_all.deb
+Filename: pool/main/f/flint-privacy/flint-privacy_1.0+20261220.191939.g281d0af_all.deb
 Size: 15284
-MD5sum: 5e24c9b5647a09f3ee70c931d9238841
-SHA1: b183b2f98ddec15b9f4732e596c12202fe22a365
-SHA256: 34308b3fa9e25ca817eeff1d11ebe83ff3bf16a43023770f9970286e4bb8c13c
-SHA512: a24ac05c7f03fec3dc215fcd511dfd7eefb2774f5aedb22d7f2f5dff105d3afaf4987e0d741ce57e0cf5dc7c8f9575fff9d31502b8afced6ede967b7e30fcb61
+MD5sum: f85fafe8e5933bf5130c966389e55d62
+SHA1: 6e733b06f3b87cf97604c5f282e55b03b3c09a4a
+SHA256: 526cca3aecee02194877b81334520a3648c9ab9d66ce6f8911e4d1eee60df0f7
+SHA512: 9fb9f34c22a1172ae1c2f92f74b7428c826f73dc16afe9249cdfeb457f882080b3ed39c7725ba9321754c4cea33bffb0cd91193cde57a80cf5d729d7c6900da4
 Description: Flint's invisible network and privacy defaults
  Settings that make the stick hard to recognise or track on the networks it
  joins, without getting in the way of hotel and café Wi-Fi, printing or
@@ -296,19 +299,19 @@ Description: Flint's invisible network and privacy defaults
 
 Package: flint-system
 Architecture: all
-Version: 1.0+20261217.045544.g6b905c5
+Version: 1.0+20261220.191939.g281d0af
 Priority: optional
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 163
 Depends: systemd, systemd-timesyncd, systemd-zram-generator, systemd-oomd, btrfs-progs, util-linux, python3, libnotify-bin, polkitd, pkexec, xdg-user-dirs
 Recommends: kde-cli-tools, systemsettings, pciutils, usbutils
-Filename: pool/main/f/flint-system/flint-system_1.0+20261217.045544.g6b905c5_all.deb
-Size: 40388
-MD5sum: 95f1d8359ff951aad3bc97d2dfd766f6
-SHA1: 0487c63dfdb4561836c4dbff46034e71253d16ec
-SHA256: 20a13ee8c314dde3c0b42db1d5e6dc5c9e9e53e54da455ce26dcb9dc2cb8e948
-SHA512: 0c1f090f37357808e7b64fe5279981c8b3701c0371ba1b4e31da579d119878dbab64abacb6c611fe2db659b8fd9eba988aa10d75ff554f867eedd4b9497596f8
+Filename: pool/main/f/flint-system/flint-system_1.0+20261220.191939.g281d0af_all.deb
+Size: 40384
+MD5sum: e8394699e7f85b37e899e17cfb11a58a
+SHA1: 8bf7a32a6f5b61fcf04404ce25877dc8cd0ae4b3
+SHA256: 078468a02c39f4e05a6e0746320453fc50cd5ff3115b6adac99bdadb25f9bf7b
+SHA512: dbb6e05d5b02929195adcc849700b1fbc874d960b14f4305a613593ae6c5baf156ef6007c383c0392c9c2e865a5260fe367613c6b40e4ae332ae0e790aeec56a
 Description: Flint's clock, sleep, memory and stick-health settings
  Keeps the host PC's hardware clock untouched (read as local time, as
  Windows does, never written), turns hibernation off, sizes compressed
@@ -320,18 +323,18 @@ Description: Flint's clock, sleep, memory and stick-health settings
 
 Package: flint-theme
 Architecture: all
-Version: 1.1+20261218.050906.gac7cd26
+Version: 1.1+20261220.191939.g281d0af
 Priority: optional
 Section: x11
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 6131
 Depends: plymouth, plymouth-themes (>= 24.004.60-5+0flint2), dracut, sddm, qml6-module-qtquick, plasma-workspace, libkf6config-bin, breeze, breeze-icon-theme, fonts-noto-core, fonts-noto-mono, fontconfig
-Filename: pool/main/f/flint-theme/flint-theme_1.1+20261218.050906.gac7cd26_all.deb
-Size: 5422676
-MD5sum: 1a49308c8d25e3cf6c0c3863ea576be2
-SHA1: 19c764841e1e78d087667cc4d4d7ff8e4c9b5c25
-SHA256: 2729b01a0124cbe346492033976c4de46b11c9d6fcd14d9b3e2a49c09aaa603b
-SHA512: d23059d74c3d12850c560dea47c7b7616a55ace25ef03817862fb1a791a06f1449ba1bd2f5456dc1510cf13872b1da2d861efdafe43441caa5ddaf49159f33e4
+Filename: pool/main/f/flint-theme/flint-theme_1.1+20261220.191939.g281d0af_all.deb
+Size: 5422708
+MD5sum: a794f07c7e45b0374575b6731c38057a
+SHA1: d85970eea07a94aa1fa3607338fd78ff8c45fe0d
+SHA256: 7ed29a8e368e71405a7338bdd6d8d28965c3056721e4ef17d6aaf6c9ab512703
+SHA512: 2a47fc9f9b24e09faf0f733c5bc919e175caab97851f8aea16606ad162ff664429567fefe00eda39ead6036176e5e5915da0dce6f0f8e1d8e349d180490e99ad
 Description: Flint's look: colours, wallpapers, boot splash and sign-in screen
  Flint's visual identity: warm charcoal neutrals with an ember accent.
  .
@@ -346,19 +349,19 @@ Description: Flint's look: colours, wallpapers, boot splash and sign-in screen
 
 Package: flint-unlock
 Architecture: all
-Version: 1.0+20261217.045544.g6b905c5
+Version: 1.0+20261220.191939.g281d0af
 Priority: important
 Protected: yes
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 245
 Depends: flint-boot, cryptsetup, dracut, plymouth, kbd, console-setup, systemd, util-linux, util-linux-extra, keyutils, passwd, libcrypt1, python3, python3-dbus, python3-gi, python3-xkbcommon, xkb-data, python3-python-zxcvbn-rs-py, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets, python3-pyside6.qtprintsupport, polkitd, dbus, libnotify-bin, init-system-helpers
-Filename: pool/main/f/flint-unlock/flint-unlock_1.0+20261217.045544.g6b905c5_all.deb
-Size: 61964
-MD5sum: a1bcf4a9c219374dc1420163d0dbb212
-SHA1: c432d81c17af2cc3569ba191fae5971ec16e48ab
-SHA256: 1073869a92e769918191695ab8403b78aeee29c005c44bff417b8156383246f4
-SHA512: ff33c5a25e6a185c6959ad77ae93b6932c1c95e6f8f7e83dc9700d8bbf91768a7a2a6941ec8dd41257492803c71cf656c095d4245ab49ef9e5092024d3263677
+Filename: pool/main/f/flint-unlock/flint-unlock_1.0+20261220.191939.g281d0af_all.deb
+Size: 61944
+MD5sum: 9041b7fbddbb7dff1fb1012d07b7ea40
+SHA1: 64edb80e26d26828d1c719bbf9d9247874cacae5
+SHA256: 472906b1754f9d1d8eef7f5864542e2c42d9db20e46ed02984ba25702510ba39
+SHA512: 91a42ecc28e0d598a6ce2aeb5437bc5e934182a8447ccfb7ba5b4a1607d53bb953427f5f5c327eebf187edb657daffc507f3bd91d203aa75c0ee58d53201472c
 Description: one password for Flint: start-up, lock screen and approvals
  The password typed at start-up unlocks the stick and is the same one
  everywhere else. This package keeps it that way:
@@ -375,18 +378,18 @@ Description: one password for Flint: start-up, lock screen and approvals
 
 Package: flint-unplugd
 Architecture: amd64
-Version: 1.0+20261213.075841.g82e382e
+Version: 1.0+20261220.191939.g281d0af
 Priority: optional
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 983
 Depends: systemd
-Filename: pool/main/f/flint-unplugd/flint-unplugd_1.0+20261213.075841.g82e382e_amd64.deb
-Size: 355608
-MD5sum: 63105755f7b64371884f1327f936ed4b
-SHA1: ad5651f957128336599a94a906d20037060f99e6
-SHA256: df3d99517cb6ff0dc4f65f4fd9a3ae5ac8cf32c18d9a40b49add91b7d47924a1
-SHA512: 4da84548ff1baf0250da2aeda7fa62664c017dbfcff51cb28d01ed87e7dbe766b93ac5ade42f74406072ac0830f47fb9ec53b831b659a6d2ab2545c9ff46d5f5
+Filename: pool/main/f/flint-unplugd/flint-unplugd_1.0+20261220.191939.g281d0af_amd64.deb
+Size: 355752
+MD5sum: 6c968fbfac17fcc1c5336df929b66d92
+SHA1: 7ed9fa959fcf313672ae124fd11092b6be1d198c
+SHA256: cede13115b063cad784b0fad348920ca4cf813bcdb6096e182abff75abfe6ebe
+SHA512: ec7e586d350899e419c5b80f2834f16f4acda0a51897164dcd04b8281bdc59db4fc86b1036dabf1cd54ef31df835585aba51aa86b5a2ebb18b3d0345500b0e07
 Description: Clear memory and power the PC off when the Flint stick is pulled out
  A small daemon, locked into RAM, that finds the USB device holding Flint's
  root filesystem. As soon as the kernel reports that device gone, it wipes the
@@ -404,18 +407,18 @@ Description: Clear memory and power the PC off when the Flint stick is pulled ou
 
 Package: flint-updates
 Architecture: all
-Version: 1.0+20261218.051355.gba26751
+Version: 1.0+20261220.191939.g281d0af
 Priority: optional
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 217
 Depends: flint-boot, python3, packagekit, btrfs-progs, coreutils (>= 9.5), util-linux, util-linux-extra, mount, procps, dpkg, apt, systemd, plymouth, dracut, gpg, distro-info-data, network-manager, kdialog, polkitd | policykit-1, pkexec, init-system-helpers
-Filename: pool/main/f/flint-updates/flint-updates_1.0+20261218.051355.gba26751_all.deb
-Size: 53344
-MD5sum: 95e8efebedd548395cf6d79d15276f15
-SHA1: a1f5e100fb035e8c95773d12fdf84b773f4f8f89
-SHA256: 5edde8212d2ca3f5119d93b61640452dc4b87195918287b36568568451c733f9
-SHA512: 03cf1c989a0546911acd3e1e0ea358376e62bcf0b5c632f929b3dcf5940b1a218f06a42aab89a4298007b82a59a4fb52669ef676c2a8468c5a2ae2447c391aee
+Filename: pool/main/f/flint-updates/flint-updates_1.0+20261220.191939.g281d0af_all.deb
+Size: 53340
+MD5sum: d019c65d2b4383636a39256bd4b8576a
+SHA1: 4609a19e518aa6e506cc3f1b7d0d56619f7720cc
+SHA256: d24a8ed9c00002c4dcbf58ea43bf0196792c3fd138ed12b1dec9c021076787ef
+SHA512: 28545186060a8611980b41b39ed074310c69bb865cb1002af5b7e61c70749559578e6fbc7a16a0b543161bd6d530a024812e8b51052bed370b7955d3c7b124d9
 Description: Flint's updates: installed at start-up, repaired, and undone
  Updates are installed while Flint starts, before any program is open.
  This package adds what a USB stick needs around that:
@@ -434,19 +437,19 @@ Description: Flint's updates: installed at start-up, repaired, and undone
 
 Package: flint-welcome
 Architecture: all
-Version: 1.0+20261217.045544.g6b905c5
+Version: 1.0+20261220.191939.g281d0af
 Priority: optional
 Section: admin
 Maintainer: Flint <maintainer@flint.invalid>
 Installed-Size: 64
 Depends: flint-desktop, flint-unlock, python3, python3-gi, gir1.2-glib-2.0, python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets
 Recommends: flint-backup
-Filename: pool/main/f/flint-welcome/flint-welcome_1.0+20261217.045544.g6b905c5_all.deb
-Size: 16728
-MD5sum: 68cf7c8267d1f3fe5eefde2726f89cf4
-SHA1: 672d3e748824d45b43ecbe35891b5daddd9b8c58
-SHA256: 06f3fd9e6e0f8da74cb92289a601b011dc6f570b7c1d99e8590b3ac47b6b47e0
-SHA512: 06ad22300dac65959940124e98ca589a4ebb0ca4dc81492d22840691afec59c3062c1e55553ce84c74b409b2b7c304625301c986a2a44ae9fc29d93a097d3125
+Filename: pool/main/f/flint-welcome/flint-welcome_1.0+20261220.191939.g281d0af_all.deb
+Size: 16712
+MD5sum: 29292efb903739ab561f6e709dd47ed2
+SHA1: 8fa2a375e501f64bebab7aa5e3d2d7b3fa308793
+SHA256: 17d6bf381eabcf9fbeed3de6eb690d0a7a6f59cfa049d5e0f810b11d086d0852
+SHA512: a90ecc4ddcaaa3192e428ecdfbe0265e4fb44c6972a656906fab795328c7d91fadd1952615af53acc0a83de46c76bc480bf47bef0567cf6d8c1df03471c52fcb
 Description: the welcome tour on the first Flint desktop
  One small window, shown once after first setup: how to join Wi-Fi, where
  Help is, and two things worth doing now: a recovery key and a backup stick.
